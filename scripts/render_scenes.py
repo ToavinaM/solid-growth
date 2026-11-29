@@ -3,13 +3,14 @@
 
 Usage : python3 scripts/render_scenes.py contenus/<segment>/<canal>/<dossier>
 Sortie : rendus/<dossier>.mp4 et <dossier>/sous-titres.srt
-Si assets/logos/logo.png existe, il est affiché sur les scènes avec "logo": true.
+Si assets/logos/logo.png existe (ou logo-fond-sombre.png sur les scènes accent), il est affiché sur les scènes avec "logo": true.
 """
 import json, os, subprocess, sys, tempfile
 
 FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 FONT_REG = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
 LOGO = "assets/logos/logo.png"
+LOGO_SOMBRE = "assets/logos/logo-fond-sombre.png"
 
 
 def ts(t):
@@ -27,7 +28,7 @@ def main(folder):
         d = sc["duree_s"]
         accent = sc.get("visuel") == "accent"
         bg = col["accent"] if accent else col["fond"]
-        fg = col["fond"] if accent else col["texte"]
+        fg = "white" if accent else col["texte"]
         main_txt = os.path.join(tmp, f"{sc['n']}_t.txt")
         open(main_txt, "w").write(sc["texte_ecran"])
         fade = f"alpha='min(1,t/0.4)'"
@@ -37,11 +38,11 @@ def main(folder):
         if sc.get("sous_texte"):
             sub_txt = os.path.join(tmp, f"{sc['n']}_s.txt")
             open(sub_txt, "w").write(sc["sous_texte"])
-            sub_col = col["fond"] if accent else col["accent"]
+            sub_col = "white" if accent else col["accent"]
             filt.append(f"drawtext=fontfile={FONT_REG}:textfile={sub_txt}:fontsize={size//2}:fontcolor={sub_col}:"
                         f"line_spacing={size//8}:x=(w-tw)/2:y=h*0.62:alpha='if(lt(t,0.5),0,min(1,(t-0.5)/0.4))'")
         if not (sc.get("logo") and os.path.exists(LOGO)):
-            wm_col = col["fond"] if accent else col["texte"]
+            wm_col = "white" if accent else col["texte"]
             filt.append(f"drawtext=fontfile={FONT_BOLD}:text='SOLID':fontsize={size//2}:fontcolor={wm_col}@0.6:"
                         f"x=(w-tw)/2:y=h*0.9")
         out = os.path.join(tmp, f"{sc['n']}.mp4")
@@ -49,8 +50,8 @@ def main(folder):
                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
         vf = ",".join(filt)
         if sc.get("logo") and os.path.exists(LOGO):
-            cmd += ["-i", LOGO]
-            fc = f"[0:v]{vf}[b];[2:v]scale={w//3}:-1[l];[b][l]overlay=(W-w)/2:H*0.78[v]"
+            cmd += ["-i", LOGO_SOMBRE if accent and os.path.exists(LOGO_SOMBRE) else LOGO]
+            fc = f"[0:v]{vf}[b];[2:v]scale={w//4}:-1[l];[b][l]overlay=(W-w)/2:H*0.72[v]"
             cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "1:a"]
         else:
             cmd += ["-vf", vf, "-map", "0:v", "-map", "1:a"]

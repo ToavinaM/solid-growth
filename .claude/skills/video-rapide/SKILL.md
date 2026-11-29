@@ -9,7 +9,7 @@ Entrées à demander si absentes : **sujet**, **segment** (commerce, distributio
 
 Travailler dans `contenus/<segment>/<canal>/<AAAA-MM-JJ>-<slug>/`.
 
-Avant d'écrire, lire `docs/solid-vision.md` (problème client, proposition de valeur) et `docs/solid-reference.md` pour les modules et le contexte malgache (connexion instable, smartphones, Excel et cahiers). Ne jamais promettre une fonctionnalité que ce document marque comme « à étudier » ou « à spécifier ».
+Avant d'écrire, lire `docs/charte.md` (couleurs, logo, slogan, promesses à valider), ainsi que `docs/solid-vision.md` (problème client, proposition de valeur) et `docs/solid-reference.md` pour les modules et le contexte malgache (connexion instable, smartphones, Excel et cahiers). Ne jamais promettre une fonctionnalité que ce document marque comme « à étudier » ou « à spécifier ».
 
 ## Étapes
 1. **script.md** : accroche en 3 s, problème, solution Solid, appel à l'action. En français, phrases courtes, ton direct.
