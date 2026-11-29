@@ -1,0 +1,5 @@
+rendus/*
+!rendus/.gitkeep
+*.mp4
+*.mov
+.DS_Store
