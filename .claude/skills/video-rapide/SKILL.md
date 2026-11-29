@@ -5,6 +5,8 @@ description: Produire rapidement une vidéo courte marketing pour Solid (script,
 
 # Vidéo rapide Solid
 
+Pour un brouillon en quelques minutes. Pour une vidéo à publier, utiliser le skill `video-pro` (Remotion).
+
 Entrées à demander si absentes : **sujet**, **segment** (commerce, distribution, services, multisites, _commun), **canal** (tiktok, instagram, linkedin, youtube), **durée** (15, 30 ou 60 s).
 
 Travailler dans `contenus/<segment>/<canal>/<AAAA-MM-JJ>-<slug>/`.

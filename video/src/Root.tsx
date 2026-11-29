@@ -1,0 +1,32 @@
+import React from "react";
+import { Composition } from "remotion";
+import { SolidVideo, solidVideoSchema, dureeTotale, SolidVideoProps } from "./SolidVideo";
+import { FPS, formats } from "./theme";
+
+// Exemple de démonstration, modifiable dans Remotion Studio (npm run studio).
+const exemple: SolidVideoProps = {
+  scenes: [
+    { duree_s: 2.5, titre: "Tes ventes\ndans un cahier.", variante: "clair" },
+    { duree_s: 3, titre: "SOLID relie tout\nau même endroit.", sousTitre: "Ventes · Stock · Livraisons · Finance", variante: "accent" },
+  ],
+  fin: { duree_s: 3, appel: "Écris-nous en message privé" },
+};
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {(Object.keys(formats) as (keyof typeof formats)[]).map((f) => (
+      <Composition
+        key={f}
+        id={`Solid-${f}`}
+        component={SolidVideo}
+        schema={solidVideoSchema}
+        defaultProps={exemple}
+        fps={FPS}
+        width={formats[f].width}
+        height={formats[f].height}
+        durationInFrames={dureeTotale(exemple)}
+        calculateMetadata={({ props }: { props: SolidVideoProps }) => ({ durationInFrames: dureeTotale(props) })}
+      />
+    ))}
+  </>
+);

@@ -14,7 +14,13 @@ Documents de contexte :
 - `assets/` : logos, visuels, musiques, polices
 - `rendus/` : vidéos exportées (non versionnées)
 - `docs/` : documents de référence du produit
-- `.claude/skills/` : skills Claude (ex. `video-rapide`)
+- `references/` : fiches d'analyse des vidéos d'exemple
+- `video/` : projet Remotion (motion design aux couleurs SOLID)
+- `scripts/` : rendu rapide ffmpeg
+- `.claude/skills/` : skills Claude
+  - `video-pro` : vidéo soignée avec Remotion (storyboard validé d'abord)
+  - `video-rapide` : brouillon rapide en texte animé (ffmpeg)
+  - `remotion-best-practices` : skill officiel Remotion
 
 ## Message de marque
 **Gérez. Vendez. Suivez.**
