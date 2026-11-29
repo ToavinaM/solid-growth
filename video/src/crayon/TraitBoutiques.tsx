@@ -264,22 +264,25 @@ export const dureesTrait = [110, 105, 165, 165, 150, 150, 130, 170];
 const TR = 14;
 export const dureeTrait = dureesTrait.reduce((a, b) => a + b, 0) - TR * (dureesTrait.length - 1);
 
-const Musique: React.FC = () => {
+const Musique: React.FC<{ fichier: string }> = ({ fichier }) => {
   const { durationInFrames } = useVideoConfig();
   return (
     <Audio
-      src={staticFile("musiques/solid-pop.wav")}
+      src={staticFile(fichier)}
       volume={(f) => interpolate(f, [0, 10, durationInFrames - 45, durationInFrames], [0, 0.5, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
     />
   );
 };
 
-export const TraitBoutiques: React.FC<{ musique?: boolean }> = ({ musique = true }) => {
+export const TraitBoutiques: React.FC<{ musique?: boolean; fichierMusique?: string }> = ({
+  musique = true,
+  fichierMusique = "musiques/mixkit/mixkit-corporate-124.mp3",
+}) => {
   const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneEnLigne />, <SceneLivraison />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
   return (
     <AbsoluteFill style={{ backgroundColor: pastels.lavande }}>
       <PencilDefs />
-      {musique ? <Musique /> : null}
+      {musique ? <Musique fichier={fichierMusique} /> : null}
       <TransitionSeries>
         {scenes.map((s, i) => (
           <React.Fragment key={i}>
