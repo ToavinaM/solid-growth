@@ -32,8 +32,8 @@ const SceneAppels: React.FC = () => {
   return (
     <AbsoluteFill>
       <FondGrille couleur={C.brume} />
-      <Etiquettes lignes={["« IL EST OÙ", "MON COLIS ? »"]} accent={1} accentCouleur={C.rouge} taille={96} />
-      <SousTitre t="Le client rappelle. Encore." debut={40} top={520} />
+      <Etiquettes lignes={["« AIZA", "NY ENTAKO? »"]} accent={1} accentCouleur={C.rouge} taille={96} />
+      <SousTitre t="Miantso indray ny mpanjifa…" debut={40} top={520} />
       <div style={{ ...plein, transform: `rotate(${vibre}deg)`, transformOrigin: "540px 1150px" }}>
         <Telephone trait debut={4} largeur={440} style={{ left: 320, top: 640 }}>
           <EcranAppels debut={6} />
@@ -90,7 +90,7 @@ const SceneBL: React.FC = () => {
   return (
     <AbsoluteFill>
       <FondGrille couleur={C.fondBleu} />
-      <Etiquettes lignes={["BL PAPIER", "= LITIGES."]} accent={1} accentCouleur={C.rouge} taille={100} />
+      <Etiquettes lignes={["BL AN-TARATASY", "= FIFANDIRANA."]} accent={1} accentCouleur={C.rouge} taille={88} />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <Feuille key={i} i={i} />
       ))}
@@ -111,9 +111,9 @@ const SceneBL: React.FC = () => {
           background: "rgba(255,255,255,0.6)",
         }}
       >
-        PERDU ?
+        VERY?
       </div>
-      <SousTitre t="« Je n'ai jamais reçu ça. »" debut={70} top={1640} />
+      <SousTitre t="« Tsy nahazo an'izany mihitsy aho. »" debut={70} top={1640} />
       <Son a={0} nom="whoosh" volume={0.6} />
       <Son a={8} nom="whoosh" volume={0.3} />
       <Son a={20} nom="whoosh" volume={0.3} />
@@ -127,7 +127,7 @@ const SceneBL: React.FC = () => {
 const ROUTE =
   "M170,1010 C260,980 330,900 360,820 S420,700 480,690 C560,680 600,600 605,520 S700,420 760,410 C840,400 850,340 855,310 S875,265 900,250";
 const ARRETS: [number, string][] = [
-  [0, "Dépôt"],
+  [0, "Fiaingana"],
   [0.37, "Analakely"],
   [0.7, "Ivandry"],
   [1, "Ankorondrano"],
@@ -137,13 +137,13 @@ const SceneCarte: React.FC = () => {
   const frame = useCurrentFrame();
   const len = getLength(ROUTE);
   const debut = 34;
-  const duree = 120;
+  const duree = 170;
   const p = interpolate(frame, [debut, debut + duree], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const zoom = interpolate(frame, [0, 180], [1, 1.07]);
+  const zoom = interpolate(frame, [0, 250], [1, 1.07]);
   return (
     <AbsoluteFill>
       <FondGrille couleur={C.fondVert} />
-      <Etiquettes lignes={["TES TOURNÉES,", "PLANIFIÉES."]} accent={1} />
+      <Etiquettes lignes={["VOALAMINA MIALOHA", "NY FANATERANA."]} taille={76} accent={1} />
       <div style={{ position: "absolute", left: 40, top: 540, width: 1000, height: 1020, borderRadius: 40, overflow: "hidden", border: `5px solid ${C.marine}` }}>
         <svg viewBox="0 30 1080 1100" width={1000} height={1020} style={{ transform: `scale(${zoom})`, transformOrigin: "50% 60%" }}>
           <Plan />
@@ -173,11 +173,11 @@ const SceneMissions: React.FC = () => {
   return (
     <AbsoluteFill>
       <FondGrille couleur={C.brume} />
-      <Etiquettes lignes={["LE LIVREUR CONFIRME.", "C'EST PROUVÉ."]} accent={1} taille={78} />
-      <Telephone trait debut={4} largeur={460} style={{ left: 310, top: 560 }}>
+      <Etiquettes lignes={["MANAMARINA", "NY MPITATITRA.", "MISY POROFO."]} accent={2} taille={78} />
+      <Telephone trait debut={4} largeur={440} style={{ left: 320, top: 660 }}>
         <EcranMissions debut={8} />
       </Telephone>
-      <Etincelles x={540} y={1300} debut={70} rayon={120} />
+      <Etincelles x={540} y={1400} debut={70} rayon={120} />
       <AbsoluteFill style={{ background: "white", opacity: flash }} />
       <Son a={0} nom="whoosh" volume={0.6} />
       <Son a={60} nom="clic" volume={0.6} />
@@ -195,7 +195,7 @@ const SceneEquipe: React.FC = () => {
   return (
     <AbsoluteFill>
       <FondGrille couleur={C.fondBleu} />
-      <Etiquettes lignes={["TOUTE TON ÉQUIPE,", "EN UN COUP D'ŒIL."]} accent={1} taille={80} />
+      <Etiquettes lignes={["HITANAO INDRAY MIJERY", "NY EKIPANAO."]} accent={1} taille={74} />
       <div style={{ position: "absolute", left: 70, top: 600, width: 940, transform: `translateY(${(1 - s) * 400}px)`, opacity: s }}>
         <EcranEquipe debut={10} />
       </div>
@@ -240,11 +240,11 @@ const SceneFin: React.FC = () => {
           transform: `scale(${cta})`,
         }}
       >
-        <div style={{ fontSize: 34, color: C.vertClair, fontWeight: 800, letterSpacing: 2 }}>AGENCES DE LIVRAISON</div>
-        <div style={{ fontSize: 50, fontWeight: 800, lineHeight: 1.1, marginTop: 10 }}>Devenez partenaire pilote</div>
-        <div style={{ fontSize: 36, marginTop: 12, opacity: 0.9 }}>Écrivez-nous en message privé</div>
+        <div style={{ fontSize: 34, color: C.vertClair, fontWeight: 800, letterSpacing: 2 }}>ORINASA MPANATITRA ENTANA</div>
+        <div style={{ fontSize: 50, fontWeight: 800, lineHeight: 1.1, marginTop: 10 }}>Andao ho mpiara-miasa pilote</div>
+        <div style={{ fontSize: 36, marginTop: 12, opacity: 0.9 }}>Mandefasa hafatra aminay</div>
       </div>
-      <BadgeStore debut={70} top={1340} />
+      <BadgeStore debut={70} top={1340} texteHaut="TSY HO ELA AMIN'NY" />
       <Son a={0} nom="whoosh" volume={0.6} />
       <Son a={14} nom="ding" volume={0.6} />
       <Son a={50} nom="pop" />
@@ -253,7 +253,7 @@ const SceneFin: React.FC = () => {
   );
 };
 
-export const dureesLivraison = [115, 110, 180, 150, 140, 170];
+export const dureesLivraison = [170, 160, 250, 215, 195, 210];
 const TR = 14;
 export const dureeLivraison = dureesLivraison.reduce((a, b) => a + b, 0) - TR * (dureesLivraison.length - 1);
 

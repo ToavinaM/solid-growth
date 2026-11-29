@@ -126,7 +126,7 @@ export const Plan: React.FC = () => (
     <rect x={0} y={0} width={1080} height={1100} fill={C.terre} />
     <path d="M60,640 C140,560 300,600 330,700 C360,800 240,880 140,850 C40,820 0,720 60,640 Z" fill={C.eau} />
     <text x={190} y={735} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={26} fill="#3E8FB0">
-      Lac
+      Farihy
     </text>
     {[
       [380, 80, 200, 150], [620, 60, 240, 170], [900, 90, 160, 140], [80, 120, 240, 180],

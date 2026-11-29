@@ -16,11 +16,11 @@ const Barre: React.FC<{ titre: string }> = ({ titre }) => (
 /** Écran d'appel entrant + appels manqués qui s'empilent */
 export const EcranAppels: React.FC<{ debut: number }> = ({ debut }) => {
   const frame = useCurrentFrame();
-  const notifs = ["Mme Hanta : « Il est où mon colis ? »", "Appel manqué (2)", "M. Rado : « Toujours rien ? »", "Appel manqué (5)"];
+  const notifs = ["Ramatoa Hanta : « Aiza ny entako? »", "Antso tsy voaray (2)", "Andriamatoa Rado : « Mbola tsy tonga ve? »", "Antso tsy voaray (5)"];
   return (
     <div style={{ height: "100%", background: "#1E2A36", fontFamily, color: "white", padding: 24, boxSizing: "border-box" }}>
-      <div style={{ textAlign: "center", marginTop: 40, opacity: 0.7, fontSize: 24 }}>Appel entrant…</div>
-      <div style={{ textAlign: "center", fontSize: 40, fontWeight: 800, marginTop: 10 }}>Client</div>
+      <div style={{ textAlign: "center", marginTop: 40, opacity: 0.7, fontSize: 24 }}>Antso miditra…</div>
+      <div style={{ textAlign: "center", fontSize: 40, fontWeight: 800, marginTop: 10 }}>Mpanjifa</div>
       <div style={{ display: "grid", gap: 14, marginTop: 50 }}>
         {notifs.map((n, i) => (
           <div
@@ -50,13 +50,13 @@ export const EcranMissions: React.FC<{ debut: number }> = ({ debut }) => {
   const confirme = frame >= debut + 60;
   const preuve = spring({ frame: frame - debut - 66, fps, config: { damping: 12 } });
   const missions: [string, string, "fait" | "cours" | "attente"][] = [
-    ["Analakely", "BL-0458 · 6 colis", "fait"],
-    ["Ivandry", "BL-0461 · 2 colis", confirme ? "fait" : "cours"],
-    ["Ankorondrano", "BL-0463 · 4 colis", confirme ? "cours" : "attente"],
+    ["Analakely", "BL-0458 · entana 6", "fait"],
+    ["Ivandry", "BL-0461 · entana 2", confirme ? "fait" : "cours"],
+    ["Ankorondrano", "BL-0463 · entana 4", confirme ? "cours" : "attente"],
   ];
   return (
     <div style={{ height: "100%", fontFamily, color: colors.marine, background: "#F7F9F4" }}>
-      <Barre titre="Mes missions" />
+      <Barre titre="Ny asako" />
       <div style={{ padding: 20, display: "grid", gap: 14 }}>
         {missions.map(([lieu, bl, etat], i) => (
           <div
@@ -108,7 +108,7 @@ export const EcranMissions: React.FC<{ debut: number }> = ({ debut }) => {
             opacity: ap(frame, debut + 26),
           }}
         >
-          {confirme ? "Livraison confirmée ✓" : "Confirmer la livraison"}
+          {confirme ? "Voamarina ✓" : "Hamarino ny fanaterana"}
         </div>
         <div
           style={{
@@ -128,8 +128,8 @@ export const EcranMissions: React.FC<{ debut: number }> = ({ debut }) => {
             <div style={{ position: "absolute", left: 18, top: 40, width: 50, height: 4, background: "#9A6B43" }} />
           </div>
           <div style={{ fontSize: 21 }}>
-            <b>Preuve de livraison</b>
-            <div style={{ color: "#5B6B78" }}>Photo · 10 h 42</div>
+            <b>Porofon'ny fanaterana</b>
+            <div style={{ color: "#5B6B78" }}>Sary · 10 ora 42</div>
           </div>
         </div>
       </div>
@@ -148,7 +148,7 @@ export const EcranEquipe: React.FC<{ debut: number }> = ({ debut }) => {
   ];
   return (
     <div style={{ background: "white", borderRadius: 30, border: `4px solid ${colors.marine}`, overflow: "hidden", fontFamily, color: colors.marine }}>
-      <Barre titre="Aujourd'hui · 4 livreurs" />
+      <Barre titre="Androany · mpitatitra 4" />
       <div style={{ padding: 24, display: "grid", gap: 20 }}>
         {livreurs.map(([n, f, t], i) => {
           const p = interpolate(frame, [debut + 10 + i * 6, debut + 40 + i * 6], [0, f / t], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -157,7 +157,7 @@ export const EcranEquipe: React.FC<{ debut: number }> = ({ debut }) => {
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
                 <b>{n}</b>
                 <span>
-                  {Math.round(p * t)}/{t} livrées
+                  {Math.round(p * t)}/{t} tonga
                 </span>
               </div>
               <div style={{ height: 18, background: "#E8EEF2", borderRadius: 9, marginTop: 8, overflow: "hidden" }}>
@@ -179,8 +179,8 @@ export const EcranEquipe: React.FC<{ debut: number }> = ({ debut }) => {
             opacity: ap(frame, debut + 70),
           }}
         >
-          <b style={{ color: "#D9822B" }}>1 incident</b>
-          <span>Client absent · Njaka · reprogrammé</span>
+          <b style={{ color: "#D9822B" }}>Olana 1</b>
+          <span>Tsy teo ny mpanjifa · Njaka · nahemotra</span>
         </div>
       </div>
     </div>

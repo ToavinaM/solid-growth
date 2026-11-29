@@ -18,3 +18,18 @@
 - La carte montre une tournée **planifiée** et des arrêts validés par le livreur, pas un suivi GPS en direct (encore « à spécifier » dans le doc de référence).
 - Preuve par photo, incidents et tableau par livreur : à garder seulement si c'est prêt pour les pilotes.
 - Écrans et prénoms fictifs.
+
+## Version malagasy (2026-11-29)
+
+Textes à l'écran passés en malagasy, scènes rallongées d'environ 50 % (≈ 38 s au total).
+
+| Scène | Durée | Texte à l'écran |
+|---|---|---|
+| 1. Appels | 5,7 s | « AIZA NY ENTAKO? » · Miantso indray ny mpanjifa… |
+| 2. BL papier | 5,3 s | BL AN-TARATASY = FIFANDIRANA. · VERY? · « Tsy nahazo an'izany mihitsy aho. » |
+| 3. Carte | 8,3 s | VOALAMINA MIALOHA NY FANATERANA. |
+| 4. Missions | 7,2 s | MANAMARINA NY MPITATITRA. MISY POROFO. |
+| 5. Équipe | 6,5 s | HITANAO INDRAY MIJERY NY EKIPANAO. |
+| 6. Fin | 7 s | ORINASA MPANATITRA ENTANA · Andao ho mpiara-miasa pilote · Mandefasa hafatra aminay |
+
+Gardés tels quels : « BON DE LIVRAISON » sur les papiers et le slogan « Gérez. Vendez. Suivez. ». Malagasy à relire par Toavina.
