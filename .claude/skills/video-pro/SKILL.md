@@ -10,7 +10,8 @@ Pour la technique Remotion (animations, transitions, sous-titres, audio, rendu),
 ## Avant de produire
 1. Lire `docs/charte.md` (couleurs, logo, slogan, promesses à valider) et `docs/solid-vision.md`.
 2. Lire les fiches de style dans `references/` : la vidéo doit reprendre le rythme et les procédés de la référence choisie, jamais ses textes, sa musique ou ses images.
-3. Écrire d'abord `contenus/<segment>/<canal>/<AAAA-MM-JJ>-<slug>/storyboard.md` (scènes, durées, texte à l'écran, mouvement, son) et le faire valider par Toavina. **Ne pas rendre de vidéo sans validation.**
+3. Pour des scènes filmées ou générées, partir du skill `scenes-realistes`.
+4. Écrire d'abord `contenus/<segment>/<canal>/<AAAA-MM-JJ>-<slug>/storyboard.md` (scènes, durées, texte à l'écran, mouvement, son) et le faire valider par Toavina. **Ne pas rendre de vidéo sans validation.**
 
 ## Analyser une vidéo de référence
 Pour chaque lien ou fichier fourni, créer `references/<slug>.md` :

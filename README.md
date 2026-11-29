@@ -18,6 +18,9 @@ Documents de contexte :
 - `video/` : projet Remotion (motion design aux couleurs SOLID)
 - `scripts/` : rendu rapide ffmpeg
 - `.claude/skills/` : skills Claude
+  - `scenes-realistes` : découpage en scènes du quotidien des commerces, plan par plan
+  - `tournage-smartphone` : plan de tournage au téléphone dans de vrais commerces
+  - `prompts-video-ia` : prompts pour générateurs vidéo IA, cohérents et honnêtes
   - `video-pro` : vidéo soignée avec Remotion (storyboard validé d'abord)
   - `video-rapide` : brouillon rapide en texte animé (ffmpeg)
   - `remotion-best-practices` : skill officiel Remotion
