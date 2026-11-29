@@ -24,6 +24,19 @@ Ne pas poser le logo couleur sur un fond vert ou bleu ciel : il s'y fond.
 | Bleu marine | `#15334D` | Textes, fonds sombres |
 | Fond clair | `#F7F9F4` | Fonds de vidéos et visuels |
 
+## Pastels (fonds de vidéos et visuels)
+Teintes claires des couleurs de la charte, pour un rendu moderne et doux. Toujours avec titres en bleu marine.
+| Nom | Hex | Usage |
+|---|---|---|
+| Vert pastel | `#E1F5D8` | Fond |
+| Bleu ciel pastel | `#D9F4FD` | Fond |
+| Brume | `#E4EBF3` | Fond (marine éclairci) |
+| Tache vert clair | `#B9E9A4` | Forme organique derrière le sujet |
+| Tache bleu ciel | `#A6E6FA` | Forme organique |
+| Tache marine claire | `#C5D3E3` | Forme organique |
+| Marqueur vert | `#A9E58F` | Surlignage des mots-clés |
+| Marqueur bleu | `#8FDDF7` | Surlignage des mots-clés |
+
 ## Typographie
 Titres en sans-serif géométrique gras (le logo utilise des capitales espacées). En vidéo : Inter Bold / Regular.
 

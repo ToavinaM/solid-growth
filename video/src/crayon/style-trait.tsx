@@ -4,13 +4,14 @@ import { getLength, getPointAtLength } from "@remotion/paths";
 import { fontFamily, fontMain } from "../fonts";
 
 // Éléments du style « trait + aplats pastel » (inspiré des pubs animées type MCB Juice, aux couleurs SOLID)
+// Pastels dérivés de la charte SOLID (docs/charte.md) : teintes claires du vert, du bleu ciel et du marine.
 export const pastels = {
-  lavande: "#CFCBFA",
-  menthe: "#A9EDD2",
-  cyan: "#A6F1F2",
-  mentheVive: "#7FE0B4",
-  cyanVif: "#6FE3EE",
-  lavandeVive: "#B3ADF5",
+  lavande: "#E4EBF3", // brume (marine éclairci) — remplace le lavande
+  menthe: "#E1F5D8", // vert SOLID pastel
+  cyan: "#D9F4FD", // bleu ciel SOLID pastel
+  mentheVive: "#B9E9A4", // tache vert clair
+  cyanVif: "#A6E6FA", // tache bleu ciel
+  lavandeVive: "#C5D3E3", // tache marine claire
 };
 export const MARINE = "#15334D";
 
@@ -49,7 +50,7 @@ export const Titre: React.FC<{
   couleur?: string;
   surligne?: number; // index de la ligne à surligner au marqueur
   marqueur?: string;
-}> = ({ lignes, debut = 4, taille = 118, top = 230, couleur = MARINE, surligne, marqueur = "#74D353" }) => {
+}> = ({ lignes, debut = 4, taille = 118, top = 230, couleur = MARINE, surligne, marqueur = "#A9E58F" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (

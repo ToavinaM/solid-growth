@@ -62,7 +62,7 @@ const SceneCahier: React.FC = () => (
 const ScenePoisson: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.menthe} blob={pastels.cyanVif} forme={1} />
-    <Titre lignes={["CHAQUE KILO", "COMPTE."]} surligne={0} marqueur="#17CBFE" />
+    <Titre lignes={["CHAQUE KILO", "COMPTE."]} surligne={0} marqueur="#8FDDF7" />
     <Camera origine="50% 55%">
       <Dessin mode="aplat" viewBox={VB} style={plein} debut={6} decalage={1} trace={10} formes={deplace(poissonnerie, "translate(40 640)")}>
         <Ecrit x={295} y={1110} t="Thon" taille={34} couleur="#fff" debut={40} />
