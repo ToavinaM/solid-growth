@@ -11,7 +11,7 @@ Documents de contexte :
 - `contenus/<segment>/<canal>/` : scripts, découpages et sous-titres
   - segments : `commerce` (PME commerciales), `distribution` (distributeurs, grossistes, livraison), `services` (prestataires), `multisites`, `_commun`
   - canaux : `tiktok`, `instagram`, `linkedin`, `youtube`
-- `assets/` : logos, visuels, musiques, polices
+- `assets/` : logos, visuels (affiche, bandeau SOLID Attitude), musiques, polices
 - `rendus/` : vidéos exportées (non versionnées)
 - `docs/` : documents de référence du produit
 - `references/` : fiches d'analyse des vidéos d'exemple

@@ -31,6 +31,11 @@ Les vidéos de référence elles-mêmes ne vont pas dans git (droits d'auteur) :
 - Texte en Inter (local, `assets/polices`), gras 800 pour les titres, marges de 8 % de la largeur. Prévoir la zone sûre TikTok/Reels : rien d'important dans les 15 % du bas ni les 10 % du haut.
 - Fin : logo + « Gérez. Vendez. Suivez. » + appel à l'action.
 
+## Styles disponibles
+- **Trait + aplats pastel** (style de référence, voir `references/mcb-juice.md`) : `video/src/crayon/style-trait.tsx` (Fond, Titre, Bulle, StyloTrace, Craie, Manuscrit), `personnage.ts` (poses : bras, pointe, hanches, tient, salue), `Dessin mode="aplat"`. Exemple complet : `TraitBoutiques.tsx`.
+- **Crayon de couleur** (hachures sur papier) : `Dessin mode="hachure"` + `Papier`. Exemple : `CrayonBoutiques.tsx`.
+- Décors prêts dans `dessins.tsx` : épicerie, poissonnerie, quincaillerie, cahier, patron. Écrans SOLID dans `ecrans.tsx`.
+
 ## Projet Remotion (`video/`)
 - `src/theme.ts` : couleurs, logos, formats (vertical, carré, paysage).
 - `src/SolidVideo.tsx` : modèle générique (scènes texte + fin logo), props validées par zod.

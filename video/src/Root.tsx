@@ -2,6 +2,8 @@ import React from "react";
 import { Composition } from "remotion";
 import { SolidVideo, solidVideoSchema, dureeTotale, SolidVideoProps } from "./SolidVideo";
 import { FPS, formats } from "./theme";
+import { CrayonBoutiques, dureeCrayon } from "./crayon/CrayonBoutiques";
+import { TraitBoutiques, dureeTrait } from "./crayon/TraitBoutiques";
 
 // Exemple de démonstration, modifiable dans Remotion Studio (npm run studio).
 const exemple: SolidVideoProps = {
@@ -28,5 +30,7 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={({ props }: { props: SolidVideoProps }) => ({ durationInFrames: dureeTotale(props) })}
       />
     ))}
+    <Composition id="Trait-boutiques" component={TraitBoutiques} fps={FPS} width={1080} height={1920} durationInFrames={dureeTrait} />
+    <Composition id="Crayon-boutiques" component={CrayonBoutiques} fps={FPS} width={1080} height={1920} durationInFrames={dureeCrayon} />
   </>
 );
