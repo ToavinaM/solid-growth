@@ -275,3 +275,100 @@ export const EcranLivraison: React.FC<{ debut: number }> = ({ debut }) => {
     </div>
   );
 };
+
+// Discussion client (messagerie générique, sans marque) pour la vente en ligne
+export const EcranChat: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const msgs: { de: "client" | "moi"; t: string; a: number }[] = [
+    { de: "client", t: "Bonjour ! Vous avez du riz 25 kg ?", a: 8 },
+    { de: "moi", t: "Oui, 95 000 Ar le sac.", a: 30 },
+    { de: "client", t: "Je prends 2 sacs, livrés à Ivandry stp", a: 52 },
+  ];
+  const ecrit = frame > debut + 40 && frame < debut + 52;
+  return (
+    <div style={{ height: "100%", background: "#EEF3F7" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "22px 22px", background: "white", borderBottom: "2px solid #DDE5EC" }}>
+        <div style={{ width: 52, height: 52, borderRadius: 26, background: "#F2C94C", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 24, color: colors.marine }}>H</div>
+        <div>
+          <div style={{ fontWeight: 800, fontSize: 26, color: colors.marine }}>Mme Hanta</div>
+          <div style={{ fontSize: 18, color: colors.vert }}>en ligne</div>
+        </div>
+      </div>
+      <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14, fontSize: 24 }}>
+        {msgs.map((m) => (
+          <div
+            key={m.t}
+            style={{
+              alignSelf: m.de === "client" ? "flex-start" : "flex-end",
+              maxWidth: "82%",
+              background: m.de === "client" ? "white" : "#D4F5C9",
+              color: colors.marine,
+              padding: "14px 18px",
+              borderRadius: 22,
+              borderBottomLeftRadius: m.de === "client" ? 6 : 22,
+              borderBottomRightRadius: m.de === "client" ? 22 : 6,
+              opacity: apparition(frame, debut + m.a),
+              transform: `translateY(${(1 - apparition(frame, debut + m.a)) * 20}px)`,
+            }}
+          >
+            {m.t}
+          </div>
+        ))}
+        {ecrit ? (
+          <div style={{ alignSelf: "flex-start", background: "white", padding: "12px 18px", borderRadius: 22, fontSize: 30, letterSpacing: 4, color: "#9AA7B2" }}>
+            {".".repeat(1 + (Math.floor(frame / 5) % 3))}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+// Carte « commande SOLID » créée depuis la discussion
+export const CarteCommande: React.FC<{ debut: number; style?: React.CSSProperties }> = ({ debut, style }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: frame - debut, fps, config: { damping: 13 } });
+  const ligne = (a: string, b: string, i: number) => (
+    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, padding: "10px 0", borderBottom: "2px solid #EEF1EC", opacity: apparition(frame, debut + 10 + i * 6) }}>
+      <span style={{ color: "#5B6B78" }}>{a}</span>
+      <b>{b}</b>
+    </div>
+  );
+  const puce = (t: string, a: number, bg: string) => (
+    <div style={{ background: bg, color: "white", fontWeight: 800, fontSize: 24, padding: "10px 18px", borderRadius: 99, transform: `scale(${spring({ frame: frame - debut - a, fps, config: { damping: 10 } })})` }}>{t}</div>
+  );
+  return (
+    <div
+      style={{
+        position: "absolute",
+        width: 470,
+        background: "white",
+        borderRadius: 30,
+        border: "4px solid #15334D",
+        overflow: "hidden",
+        fontFamily,
+        color: colors.marine,
+        boxShadow: "0 30px 40px -30px rgba(31,47,74,0.4)",
+        transform: `translateY(${(1 - s) * 200}px) scale(${0.7 + s * 0.3}) rotate(${(1 - s) * 6}deg)`,
+        opacity: Math.min(1, s * 2),
+        ...style,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "18px 22px", background: colors.marine }}>
+        <Img src={staticFile(logos.iconeFondSombre)} style={{ width: 38 }} />
+        <div style={{ color: "white", fontWeight: 800, fontSize: 28 }}>Commande n° 37</div>
+        <div style={{ marginLeft: "auto", color: colors.bleuCiel, fontSize: 20 }}>en ligne</div>
+      </div>
+      <div style={{ padding: "12px 22px 22px" }}>
+        {ligne("Riz 25 kg × 2", "190 000 Ar", 0)}
+        {ligne("Client", "Mme Hanta", 1)}
+        {ligne("Livraison", "Ivandry", 2)}
+        <div style={{ display: "flex", gap: 12, marginTop: 18 }}>
+          {puce("Stock réservé ✓", 34, colors.vert)}
+          {puce("À livrer", 44, "#17A9D6")}
+        </div>
+      </div>
+    </div>
+  );
+};

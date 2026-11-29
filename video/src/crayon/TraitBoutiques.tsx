@@ -6,7 +6,7 @@ import { slide } from "@remotion/transitions/slide";
 import { fade } from "@remotion/transitions/fade";
 import { Dessin, Ecrit, Forme, PencilDefs, crayons } from "./kit";
 import { cahier, epicerie, moto, poissonnerie, quincaillerie } from "./dessins";
-import { Badge, EcranLivraison, EcranTableau, EcranVente, Telephone } from "./ecrans";
+import { Badge, CarteCommande, EcranChat, EcranLivraison, EcranTableau, EcranVente, Telephone } from "./ecrans";
 import { Bulle, Craie, Fond, MARINE, Manuscrit, StyloTrace, Titre, pastels } from "./style-trait";
 import { BadgeStore, Etincelles, LogoAnime, Perso, Vitesse } from "./anim-pro";
 import { slogan } from "../theme";
@@ -98,7 +98,29 @@ const SceneVente: React.FC = () => (
   </AbsoluteFill>
 );
 
-// 4. Solution : la livraison
+// 4. Solution : la vente en ligne
+const SceneEnLigne: React.FC = () => (
+  <AbsoluteFill>
+    <Fond couleur={pastels.lavande} blob={pastels.cyanVif} />
+    <Titre lignes={["VENTE EN LIGNE ?", "MÊME STOCK."]} taille={104} surligne={1} marqueur="#8FDDF7" />
+    <Camera a={1.04}>
+      <Telephone trait debut={6} largeur={420} style={{ left: 70, top: 540 }}>
+        <EcranChat debut={14} />
+      </Telephone>
+      <StyloTrace d="M420,1180 C520,1240 560,1300 600,1330" debut={80} duree={14} couleur="#15334D" largeur={6} />
+      <CarteCommande debut={92} style={{ left: 545, top: 1180 }} />
+      <Etincelles x={990} y={1185} debut={128} />
+    </Camera>
+    <Son a={0} nom="whoosh" volume={0.6} />
+    <Son a={22} nom="pop" volume={0.5} />
+    <Son a={44} nom="pop" volume={0.5} />
+    <Son a={66} nom="pop" volume={0.5} />
+    <Son a={92} nom="whoosh" volume={0.5} />
+    <Son a={126} nom="ding" volume={0.7} />
+  </AbsoluteFill>
+);
+
+// 5. Solution : la livraison
 const SceneLivraison: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -146,7 +168,7 @@ const Vignette: React.FC<{ formes: Forme[]; top: number; nom: string; badge: str
   );
 };
 
-// 5. Tous les commerces
+// 6. Tous les commerces
 const SceneMetiers: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.lavande} />
@@ -164,7 +186,7 @@ const SceneMetiers: React.FC = () => (
   </AbsoluteFill>
 );
 
-// 6. Le patron voit tout
+// 7. Le patron voit tout
 const SceneChiffres: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.cyan} blob={pastels.lavandeVive} />
@@ -181,7 +203,7 @@ const SceneChiffres: React.FC = () => (
   </AbsoluteFill>
 );
 
-// 7. Fin : logo animé, slogan, appel à l'action, Google Play
+// 8. Fin : logo animé, slogan, appel à l'action, Google Play
 const SceneFin: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -238,7 +260,7 @@ const SceneFin: React.FC = () => {
   );
 };
 
-export const dureesTrait = [110, 105, 165, 150, 150, 130, 170];
+export const dureesTrait = [110, 105, 165, 165, 150, 150, 130, 170];
 const TR = 14;
 export const dureeTrait = dureesTrait.reduce((a, b) => a + b, 0) - TR * (dureesTrait.length - 1);
 
@@ -253,7 +275,7 @@ const Musique: React.FC = () => {
 };
 
 export const TraitBoutiques: React.FC = () => {
-  const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneLivraison />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
+  const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneEnLigne />, <SceneLivraison />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
   return (
     <AbsoluteFill style={{ backgroundColor: pastels.lavande }}>
       <PencilDefs />
