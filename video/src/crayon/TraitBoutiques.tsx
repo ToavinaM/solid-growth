@@ -274,12 +274,12 @@ const Musique: React.FC = () => {
   );
 };
 
-export const TraitBoutiques: React.FC = () => {
+export const TraitBoutiques: React.FC<{ musique?: boolean }> = ({ musique = true }) => {
   const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneEnLigne />, <SceneLivraison />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
   return (
     <AbsoluteFill style={{ backgroundColor: pastels.lavande }}>
       <PencilDefs />
-      <Musique />
+      {musique ? <Musique /> : null}
       <TransitionSeries>
         {scenes.map((s, i) => (
           <React.Fragment key={i}>
