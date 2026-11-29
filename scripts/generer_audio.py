@@ -147,15 +147,45 @@ def griffonnage(d=0.9):
     return x * am * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.1)
 
 
+def sonnerie(d=1.6):
+    """Sonnerie de téléphone : deux tons alternés, en salves."""
+    t = np.arange(int(d * SR)) / SR
+    ton = np.sin(2 * np.pi * 880 * t) + 0.6 * np.sin(2 * np.pi * 1320 * t)
+    trem = (np.sin(2 * np.pi * 18 * t) > 0).astype(float)
+    salves = ((t % 0.8) < 0.5).astype(float)
+    env = passe_bas(trem * salves, 400)
+    return ton * env * 0.6
+
+
+def notif():
+    t = np.arange(int(0.35 * SR)) / SR
+    s = np.zeros_like(t)
+    for f0, t0 in [(note(84), 0), (note(91), 0.08)]:
+        tt = np.clip(t - t0, 0, None)
+        s += (t >= t0) * np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 14)
+    return s
+
+
+def declic():
+    """Déclencheur d'appareil photo."""
+    t = np.arange(int(0.18 * SR)) / SR
+    x = rng.uniform(-1, 1, len(t))
+    a = x * np.exp(-t * 60)
+    b = np.roll(x, 2000) * np.exp(-np.clip(t - 0.07, 0, None) * 70) * (t > 0.07)
+    return passe_bas(a + b, 7000)
+
+
 def clic():
     t = np.arange(int(0.05 * SR)) / SR
     return np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 120)
 
 
 if __name__ == "__main__":
-    duree = float(sys.argv[1]) if len(sys.argv) > 1 else 32
-    bpm = float(sys.argv[2]) if len(sys.argv) > 2 else 112
-    ecrire("assets/musiques/solid-pop.wav", musique(duree, bpm))
-    for nom, f in [("whoosh", whoosh), ("pop", pop), ("ding", ding), ("griffonnage", griffonnage), ("clic", clic)]:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    duree = float(args[0]) if args else 32
+    bpm = float(args[1]) if len(args) > 1 else 112
+    if "--sons" not in sys.argv:
+        ecrire("assets/musiques/solid-pop.wav", musique(duree, bpm))
+    for nom, f in [("whoosh", whoosh), ("pop", pop), ("ding", ding), ("griffonnage", griffonnage), ("clic", clic), ("sonnerie", sonnerie), ("notif", notif), ("declic", declic)]:
         ecrire(f"assets/sons/{nom}.wav", f())
     print("ok")

@@ -1,0 +1,188 @@
+import React from "react";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { colors, logos } from "../theme";
+import { fontFamily } from "../fonts";
+
+const ap = (f: number, d: number) => interpolate(f, [d, d + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+const Barre: React.FC<{ titre: string }> = ({ titre }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "22px 22px 16px", background: colors.marine }}>
+    <Img src={staticFile(logos.iconeFondSombre)} style={{ width: 40 }} />
+    <div style={{ color: "white", fontWeight: 800, fontSize: 28, letterSpacing: 2 }}>SOLID</div>
+    <div style={{ marginLeft: "auto", color: colors.bleuCiel, fontSize: 21 }}>{titre}</div>
+  </div>
+);
+
+/** Écran d'appel entrant + appels manqués qui s'empilent */
+export const EcranAppels: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const notifs = ["Mme Hanta : « Il est où mon colis ? »", "Appel manqué (2)", "M. Rado : « Toujours rien ? »", "Appel manqué (5)"];
+  return (
+    <div style={{ height: "100%", background: "#1E2A36", fontFamily, color: "white", padding: 24, boxSizing: "border-box" }}>
+      <div style={{ textAlign: "center", marginTop: 40, opacity: 0.7, fontSize: 24 }}>Appel entrant…</div>
+      <div style={{ textAlign: "center", fontSize: 40, fontWeight: 800, marginTop: 10 }}>Client</div>
+      <div style={{ display: "grid", gap: 14, marginTop: 50 }}>
+        {notifs.map((n, i) => (
+          <div
+            key={n}
+            style={{
+              background: "rgba(255,255,255,0.12)",
+              borderRadius: 18,
+              padding: "16px 18px",
+              fontSize: 22,
+              opacity: ap(frame, debut + 14 + i * 14),
+              transform: `translateY(${(1 - ap(frame, debut + 14 + i * 14)) * -30}px)`,
+              borderLeft: `6px solid ${i % 2 ? "#E05A47" : "#17CBFE"}`,
+            }}
+          >
+            {n}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/** Missions du livreur, confirmation avec preuve */
+export const EcranMissions: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const confirme = frame >= debut + 60;
+  const preuve = spring({ frame: frame - debut - 66, fps, config: { damping: 12 } });
+  const missions: [string, string, "fait" | "cours" | "attente"][] = [
+    ["Analakely", "BL-0458 · 6 colis", "fait"],
+    ["Ivandry", "BL-0461 · 2 colis", confirme ? "fait" : "cours"],
+    ["Ankorondrano", "BL-0463 · 4 colis", confirme ? "cours" : "attente"],
+  ];
+  return (
+    <div style={{ height: "100%", fontFamily, color: colors.marine, background: "#F7F9F4" }}>
+      <Barre titre="Mes missions" />
+      <div style={{ padding: 20, display: "grid", gap: 14 }}>
+        {missions.map(([lieu, bl, etat], i) => (
+          <div
+            key={lieu}
+            style={{
+              background: "white",
+              borderRadius: 18,
+              padding: "16px 18px",
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              border: etat === "cours" ? `3px solid ${colors.bleuCiel}` : "3px solid transparent",
+              opacity: ap(frame, debut + 6 + i * 6),
+            }}
+          >
+            <div
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                background: etat === "fait" ? colors.vert : etat === "cours" ? colors.bleuCiel : "#D5DBD2",
+                color: "white",
+                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 22,
+              }}
+            >
+              {etat === "fait" ? "✓" : i + 1}
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: 26 }}>{lieu}</div>
+              <div style={{ fontSize: 20, color: "#5B6B78" }}>{bl}</div>
+            </div>
+          </div>
+        ))}
+        <div
+          style={{
+            marginTop: 6,
+            background: confirme ? colors.vertClair : colors.vert,
+            color: "white",
+            fontWeight: 800,
+            fontSize: 27,
+            textAlign: "center",
+            padding: "20px 0",
+            borderRadius: 20,
+            transform: `scale(${frame > debut + 54 && frame < debut + 60 ? 0.93 : 1})`,
+            opacity: ap(frame, debut + 26),
+          }}
+        >
+          {confirme ? "Livraison confirmée ✓" : "Confirmer la livraison"}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            gap: 16,
+            alignItems: "center",
+            background: "#E9F8EE",
+            border: `2px solid ${colors.vert}`,
+            borderRadius: 18,
+            padding: 14,
+            transform: `scale(${preuve})`,
+            opacity: preuve,
+          }}
+        >
+          <div style={{ width: 86, height: 86, borderRadius: 12, background: "#CFE6C6", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: 18, top: 26, width: 50, height: 40, background: "#C99A6B", borderRadius: 4 }} />
+            <div style={{ position: "absolute", left: 18, top: 40, width: 50, height: 4, background: "#9A6B43" }} />
+          </div>
+          <div style={{ fontSize: 21 }}>
+            <b>Preuve de livraison</b>
+            <div style={{ color: "#5B6B78" }}>Photo · 10 h 42</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Tableau de bord de l'agence : livreurs, progression, incident */
+export const EcranEquipe: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const livreurs: [string, number, number][] = [
+    ["Rado", 8, 10],
+    ["Fara", 6, 9],
+    ["Tiana", 9, 9],
+    ["Njaka", 4, 8],
+  ];
+  return (
+    <div style={{ background: "white", borderRadius: 30, border: `4px solid ${colors.marine}`, overflow: "hidden", fontFamily, color: colors.marine }}>
+      <Barre titre="Aujourd'hui · 4 livreurs" />
+      <div style={{ padding: 24, display: "grid", gap: 20 }}>
+        {livreurs.map(([n, f, t], i) => {
+          const p = interpolate(frame, [debut + 10 + i * 6, debut + 40 + i * 6], [0, f / t], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <div key={n} style={{ opacity: ap(frame, debut + 4 + i * 6) }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
+                <b>{n}</b>
+                <span>
+                  {Math.round(p * t)}/{t} livrées
+                </span>
+              </div>
+              <div style={{ height: 18, background: "#E8EEF2", borderRadius: 9, marginTop: 8, overflow: "hidden" }}>
+                <div style={{ width: `${p * 100}%`, height: "100%", background: f === t ? colors.vert : colors.bleuCiel, borderRadius: 9 }} />
+              </div>
+            </div>
+          );
+        })}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
+            background: "#FFF1E3",
+            border: "2px solid #F2994A",
+            borderRadius: 16,
+            padding: "14px 18px",
+            fontSize: 24,
+            opacity: ap(frame, debut + 70),
+          }}
+        >
+          <b style={{ color: "#D9822B" }}>1 incident</b>
+          <span>Client absent · Njaka · reprogrammé</span>
+        </div>
+      </div>
+    </div>
+  );
+};
