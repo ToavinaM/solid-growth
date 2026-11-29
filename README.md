@@ -2,7 +2,9 @@
 
 Contenus marketing de **SOLID**, la plateforme de gestion d'entreprise (vente, stock, livraison, finance, RH) pensée pour les PME malgaches, avec un mode hors ligne. Les contenus sont produits avec l'aide de l'IA.
 
-Contexte complet du produit : [docs/solid-reference.md](docs/solid-reference.md).
+Documents de contexte :
+- [docs/solid-vision.md](docs/solid-vision.md) : vision, marché, modèle économique (v2.0, à lire en premier pour le marketing)
+- [docs/solid-reference.md](docs/solid-reference.md) : référence fonctionnelle et technique (v1.0)
 
 ## Structure
 - `contenus/<segment>/<canal>/` : scripts, découpages et sous-titres
