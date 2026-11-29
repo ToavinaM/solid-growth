@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,000
+Tes ventes dans un cahier.
+
+2
+00:00:03,000 --> 00:00:06,000
+Ton stock sur Excel.
+
+3
+00:00:06,000 --> 00:00:09,000
+Tes commandes sur WhatsApp.
+
+4
+00:00:09,000 --> 00:00:13,000
+Et au final, personne ne sait combien il reste vraiment.
+
+5
+00:00:13,000 --> 00:00:17,000
+SOLID relie tout au même endroit : ventes, stock, livraisons, finance.
+
+6
+00:00:17,000 --> 00:00:21,000
+Pensé pour Madagascar : sur smartphone, même quand la connexion coupe.
+
+7
+00:00:21,000 --> 00:00:25,000
+Tu vois enfin ce qui se passe dans ton entreprise.
+
+8
+00:00:25,000 --> 00:00:30,000
+On cherche nos premières entreprises pilotes. Écris-nous en message privé.

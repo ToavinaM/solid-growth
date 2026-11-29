@@ -15,7 +15,7 @@ Avant d'écrire, lire `docs/solid-vision.md` (problème client, proposition de v
 1. **script.md** : accroche en 3 s, problème, solution Solid, appel à l'action. En français, phrases courtes, ton direct.
 2. **scenes.json** : liste de scènes `{ "n", "duree_s", "texte_ecran", "voix_off", "visuel" }`. La somme des durées égale la durée cible.
 3. **sous-titres.srt** : généré depuis `voix_off` et les durées des scènes, 42 caractères max par ligne.
-4. **montage** : si des clips ou images sont fournis, assembler avec ffmpeg, format 1080x1920 (vertical) sauf YouTube/LinkedIn en 1920x1080 :
+4. **montage** : sans clips fournis, rendre une vidéo texte animée avec `python3 scripts/render_scenes.py <dossier>` (lit `scenes.json`, écrit `sous-titres.srt` et `rendus/<dossier>.mp4`, place `assets/logos/logo.png` s'il existe). Avec des clips : si des clips ou images sont fournis, assembler avec ffmpeg, format 1080x1920 (vertical) sauf YouTube/LinkedIn en 1920x1080 :
    ```bash
    ffmpeg -f concat -safe 0 -i liste.txt -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,subtitles=sous-titres.srt" -c:a aac rendus/<slug>.mp4
    ```

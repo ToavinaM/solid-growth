@@ -1,0 +1,14 @@
+{
+  "format": [1080, 1920],
+  "couleurs": { "fond": "0x0B1F3A", "texte": "white", "accent": "0xF5B700" },
+  "scenes": [
+    { "n": 1, "duree_s": 3, "texte_ecran": "Tes ventes\ndans un cahier.", "voix_off": "Tes ventes dans un cahier.", "visuel": "fond" },
+    { "n": 2, "duree_s": 3, "texte_ecran": "Ton stock\nsur Excel.", "voix_off": "Ton stock sur Excel.", "visuel": "fond" },
+    { "n": 3, "duree_s": 3, "texte_ecran": "Tes commandes\nsur WhatsApp.", "voix_off": "Tes commandes sur WhatsApp.", "visuel": "fond" },
+    { "n": 4, "duree_s": 4, "texte_ecran": "Et personne ne sait\ncombien il reste\nvraiment.", "voix_off": "Et au final, personne ne sait combien il reste vraiment.", "visuel": "fond" },
+    { "n": 5, "duree_s": 4, "texte_ecran": "SOLID relie tout\nau même endroit.", "sous_texte": "Ventes · Stock · Livraisons · Finance", "voix_off": "SOLID relie tout au même endroit : ventes, stock, livraisons, finance.", "visuel": "accent" },
+    { "n": 6, "duree_s": 4, "texte_ecran": "Pensé pour\nMadagascar.", "sous_texte": "Sur smartphone, même quand\nla connexion coupe.", "voix_off": "Pensé pour Madagascar : sur smartphone, même quand la connexion coupe.", "visuel": "fond" },
+    { "n": 7, "duree_s": 4, "texte_ecran": "Tu vois enfin\nce qui se passe\ndans ton entreprise.", "voix_off": "Tu vois enfin ce qui se passe dans ton entreprise.", "visuel": "fond" },
+    { "n": 8, "duree_s": 5, "texte_ecran": "On cherche nos\npremières entreprises\npilotes.", "sous_texte": "Écris-nous en message privé", "voix_off": "On cherche nos premières entreprises pilotes. Écris-nous en message privé.", "visuel": "accent", "logo": true }
+  ]
+}
