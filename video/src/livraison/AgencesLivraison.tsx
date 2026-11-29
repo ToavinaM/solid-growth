@@ -9,7 +9,7 @@ import { iris } from "@remotion/transitions/iris";
 import { Telephone } from "../crayon/ecrans";
 import { BadgeStore, Etincelles, LogoAnime } from "../crayon/anim-pro";
 import { C, Epingle, Etiquettes, FondGrille, Plan, Son, Tournee, plein } from "./style-carte";
-import { EcranAppels, EcranEquipe, EcranMissions } from "./ecrans-livraison";
+import { EcranAppels, EcranEquipe, EcranFinance, EcranMissions } from "./ecrans-livraison";
 import { slogan } from "../theme";
 import { fontFamily } from "../fonts";
 
@@ -205,6 +205,25 @@ const SceneEquipe: React.FC = () => {
   );
 };
 
+// 5b. Finance
+const SceneFinance: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: frame - 6, fps, config: { damping: 14 } });
+  return (
+    <AbsoluteFill>
+      <FondGrille couleur={C.brume} />
+      <Etiquettes lignes={["VOLA MIDITRA SY MIVOAKA,", "MAZAVA AVOKOA."]} accent={1} taille={62} />
+      <div style={{ position: "absolute", left: 70, top: 600, width: 940, transform: `translateY(${(1 - s) * 400}px)`, opacity: s }}>
+        <EcranFinance debut={10} />
+      </div>
+      <Etincelles x={540} y={760} debut={72} rayon={140} />
+      <Son a={0} nom="whoosh" volume={0.6} />
+      <Son a={72} nom="ding" volume={0.6} />
+    </AbsoluteFill>
+  );
+};
+
 // 6. Fin
 const SceneFin: React.FC = () => {
   const frame = useCurrentFrame();
@@ -253,7 +272,7 @@ const SceneFin: React.FC = () => {
   );
 };
 
-export const dureesLivraison = [170, 160, 250, 215, 195, 210];
+export const dureesLivraison = [170, 160, 250, 215, 195, 215, 210];
 const TR = 14;
 export const dureeLivraison = dureesLivraison.reduce((a, b) => a + b, 0) - TR * (dureesLivraison.length - 1);
 
@@ -262,13 +281,14 @@ export const AgencesLivraison: React.FC<{ musique?: boolean; fichierMusique?: st
   fichierMusique = "musiques/mixkit/mixkit-corporate-124.mp3",
 }) => {
   const { durationInFrames } = useVideoConfig();
-  const scenes = [<SceneAppels />, <SceneBL />, <SceneCarte />, <SceneMissions />, <SceneEquipe />, <SceneFin />];
+  const scenes = [<SceneAppels />, <SceneBL />, <SceneCarte />, <SceneMissions />, <SceneEquipe />, <SceneFinance />, <SceneFin />];
   const transitions = [
     wipe({ direction: "from-left" }),
     iris({ width: 1080, height: 1920 }),
     slide({ direction: "from-bottom" }),
     wipe({ direction: "from-right" }),
     iris({ width: 1080, height: 1920 }),
+    slide({ direction: "from-right" }),
   ];
   return (
     <AbsoluteFill style={{ backgroundColor: C.brume }}>

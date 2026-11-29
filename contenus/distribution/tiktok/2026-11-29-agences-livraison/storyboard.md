@@ -33,3 +33,5 @@ Textes à l'écran passés en malagasy, scènes rallongées d'environ 50 % (≈ 
 | 6. Fin | 7 s | ORINASA MPANATITRA ENTANA · Andao ho mpiara-miasa pilote · Mandefasa hafatra aminay |
 
 Gardés tels quels : « BON DE LIVRAISON » sur les papiers et le slogan « Gérez. Vendez. Suivez. ». Malagasy à relire par Toavina.
+
+Ajout (2026-11-29) : scène 6 « Finance » de 7,2 s avant la fin, titre « VOLA MIDITRA SY MIVOAKA, MAZAVA AVOKOA. ». Écran : vola niditra androany (1 240 000 Ar), encaissements par livreur, dépense carburant (lasantsy), solde (tavela). Montants fictifs. Module Finance prévu dans solid-vision.md §5.4 : à valider avant campagne payante.

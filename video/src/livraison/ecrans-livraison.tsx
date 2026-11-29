@@ -186,3 +186,61 @@ export const EcranEquipe: React.FC<{ debut: number }> = ({ debut }) => {
     </div>
   );
 };
+
+const ar = (n: number) => `${Math.round(n / 1000) * 1000}`.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ar";
+
+export const EcranFinance: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const total = 1240000;
+  const compte = interpolate(frame, [debut + 10, debut + 60], [0, total], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const lignes: [string, string, number, boolean][] = [
+    ["Rado", "Vola voaray", 420000, true],
+    ["Fara", "Vola voaray", 310000, true],
+    ["Tiana", "Vola voaray", 510000, true],
+    ["Lasantsy", "Fandaniana", -85000, false],
+  ];
+  const sortie = 85000;
+  const pEntree = interpolate(frame, [debut + 20, debut + 60], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ background: "white", borderRadius: 30, border: `4px solid ${colors.marine}`, overflow: "hidden", fontFamily, color: colors.marine }}>
+      <Barre titre="Vola · androany" />
+      <div style={{ padding: 26, display: "grid", gap: 18 }}>
+        <div style={{ opacity: ap(frame, debut + 4) }}>
+          <div style={{ fontSize: 24, opacity: 0.7 }}>Vola niditra androany</div>
+          <div style={{ fontSize: 64, fontWeight: 800, color: colors.vert }}>{ar(compte)}</div>
+        </div>
+        <div style={{ display: "flex", gap: 10, alignItems: "center", height: 34, opacity: ap(frame, debut + 14) }}>
+          <div style={{ flex: total, height: 26, background: colors.vert, borderRadius: 8, transform: `scaleX(${pEntree})`, transformOrigin: "left" }} />
+          <div style={{ flex: sortie * 3, height: 26, background: "#F2994A", borderRadius: 8, transform: `scaleX(${pEntree})`, transformOrigin: "left" }} />
+        </div>
+        {lignes.map(([n, t, m, ok], i) => (
+          <div
+            key={n}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              fontSize: 27,
+              padding: "12px 16px",
+              borderRadius: 14,
+              background: ok ? "#EEF8E9" : "#FFF1E3",
+              opacity: ap(frame, debut + 30 + i * 8),
+              transform: `translateX(${(1 - ap(frame, debut + 30 + i * 8)) * 40}px)`,
+            }}
+          >
+            <span>
+              <b>{n}</b> <span style={{ fontSize: 22, opacity: 0.7 }}>· {t}</span>
+            </span>
+            <b style={{ color: ok ? colors.vert : "#D9822B" }}>
+              {m > 0 ? "+" : "−"} {ar(Math.abs(m))}
+            </b>
+          </div>
+        ))}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, borderTop: `3px dashed #C5D3E3`, paddingTop: 16, opacity: ap(frame, debut + 70) }}>
+          <b>Tavela</b>
+          <b>{ar(total - sortie)}</b>
+        </div>
+      </div>
+    </div>
+  );
+};
