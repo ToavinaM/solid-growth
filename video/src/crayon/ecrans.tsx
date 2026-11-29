@@ -223,3 +223,55 @@ export const Badge: React.FC<{ texte: string; debut: number; style?: React.CSSPr
     </div>
   );
 };
+
+export const EcranLivraison: React.FC<{ debut: number }> = ({ debut }) => {
+  const frame = useCurrentFrame();
+  const etapes = ["Préparée", "En route", "Livrée"];
+  const etat = frame < debut + 25 ? 0 : frame < debut + 50 ? 1 : 2;
+  return (
+    <div style={{ height: "100%" }}>
+      <Barre titre="Livraisons" />
+      <div style={{ padding: 24, fontSize: 24, color: colors.marine }}>
+        <div style={{ fontWeight: 800, fontSize: 30 }}>Mission n° 12</div>
+        <div style={{ marginTop: 6, color: "#5B6B78" }}>Épicerie Rasoa, Analakely</div>
+        <div style={{ marginTop: 6, color: "#5B6B78" }}>BL-0458 · 6 cartons</div>
+        <div style={{ marginTop: 30, display: "grid", gap: 18 }}>
+          {etapes.map((e, i) => (
+            <div key={e} style={{ display: "flex", alignItems: "center", gap: 16, opacity: i <= etat ? 1 : 0.35 }}>
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 17,
+                  background: i <= etat ? colors.vert : "#D5DBD2",
+                  color: "white",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 800,
+                  fontSize: 22,
+                }}
+              >
+                {i <= etat ? "✓" : i + 1}
+              </div>
+              <span style={{ fontWeight: i === etat ? 800 : 400 }}>{e}</span>
+            </div>
+          ))}
+        </div>
+        <div
+          style={{
+            marginTop: 34,
+            background: "#E9F8EE",
+            border: `2px solid ${colors.vert}`,
+            borderRadius: 18,
+            padding: 20,
+            opacity: apparition(frame, debut + 58),
+          }}
+        >
+          <b>Preuve de livraison enregistrée</b>
+          <div style={{ marginTop: 6, color: "#5B6B78" }}>Reçue par le client à 10 h 42</div>
+        </div>
+      </div>
+    </div>
+  );
+};

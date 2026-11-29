@@ -1,75 +1,140 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio } from "@remotion/media";
 import { TransitionSeries, linearTiming, springTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { fade } from "@remotion/transitions/fade";
 import { Dessin, Ecrit, Forme, PencilDefs, crayons } from "./kit";
-import { cahier, epicerie, poissonnerie, quincaillerie } from "./dessins";
-import { personnage } from "./personnage";
-import { Badge, EcranTableau, EcranVente, Telephone } from "./ecrans";
+import { cahier, epicerie, moto, poissonnerie, quincaillerie } from "./dessins";
+import { Badge, EcranLivraison, EcranTableau, EcranVente, Telephone } from "./ecrans";
 import { Bulle, Craie, Fond, MARINE, Manuscrit, StyloTrace, Titre, pastels } from "./style-trait";
-import { logos, slogan } from "../theme";
+import { BadgeStore, Etincelles, LogoAnime, Perso, Vitesse } from "./anim-pro";
+import { slogan } from "../theme";
 import { fontFamily } from "../fonts";
 
-// Vidéo 1 : « Ton cahier déborde ? » — trait fin + aplats pastel, vertical 1080x1920.
+// Vidéo 1 (v2) : « Ton cahier déborde ? » — trait fin + aplats pastel, vertical 1080x1920.
 // Style inspiré des pubs animées d'apps (références dans references/mcb-juice), aux couleurs SOLID.
+// Son : musique et bruitages originaux générés par scripts/generer_audio.py.
 
 const plein: React.CSSProperties = { position: "absolute", inset: 0, width: 1080, height: 1920 };
 const VB = "0 0 1080 1920";
 const deplace = (f: Forme[], t: string): Forme[] => f.map((x) => ({ ...x, t: x.t ? `${t} ${x.t}` : t }));
 
+const Son: React.FC<{ a: number; nom: string; volume?: number }> = ({ a, nom, volume = 0.8 }) => (
+  <Sequence from={a} layout="none">
+    <Audio src={staticFile(`sons/${nom}.wav`)} volume={volume} />
+  </Sequence>
+);
+
+/** Caméra : zoom lent vers l'avant (parallaxe : le fond bouge moins que le premier plan) */
+const Camera: React.FC<{ children: React.ReactNode; de?: number; a?: number; origine?: string }> = ({
+  children,
+  de = 1,
+  a = 1.06,
+  origine = "50% 60%",
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const s = interpolate(frame, [0, durationInFrames], [de, a]);
+  return <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: origine }}>{children}</AbsoluteFill>;
+};
+
+// 1. Problème : le cahier
 const SceneCahier: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.lavande} blob={pastels.mentheVive} />
-    <Titre lignes={["TON CAHIER", "DÉBORDE ?"]} />
-    <Dessin
-      mode="aplat"
-      viewBox={VB}
-      style={plein}
-      debut={8}
-      decalage={1}
-      trace={10}
-      formes={[...deplace(cahier, "translate(470 880) scale(0.58)"), ...personnage(290, 1580, "hanches", 1.25)]}
-    >
-      <Ecrit x={560} y={1050} t="Riz : 5 ? 3 ?" taille={30} debut={40} ancre="start" />
-      <Ecrit x={560} y={1100} t="Crédit Rakoto ???" taille={30} debut={46} ancre="start" />
-      <Ecrit x={830} y={1180} t="?!" taille={110} couleur={crayons.rouge} debut={55} rot={12} />
-    </Dessin>
+    <Titre lignes={["TON CAHIER", "DÉBORDE ?"]} surligne={1} />
+    <Camera>
+      <Dessin mode="aplat" viewBox={VB} style={plein} debut={8} decalage={1} trace={10} formes={deplace(cahier, "translate(470 880) scale(0.58)")}>
+        <Ecrit x={560} y={1050} t="Riz : 5 ? 3 ?" taille={30} debut={40} ancre="start" />
+        <Ecrit x={560} y={1100} t="Crédit Rakoto ???" taille={30} debut={46} ancre="start" />
+        <Ecrit x={830} y={1180} t="?!" taille={110} couleur={crayons.rouge} debut={55} rot={12} />
+      </Dessin>
+      <Perso x={290} y={1580} pose="hanches" echelle={1.25} />
+    </Camera>
     <Bulle texte="Il reste combien de riz ?!" debut={50} left={90} top={600} taille={46} />
+    <Son a={10} nom="griffonnage" volume={0.5} />
+    <Son a={50} nom="pop" />
   </AbsoluteFill>
 );
 
+// 2. Problème : la poissonnerie
 const ScenePoisson: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.menthe} blob={pastels.cyanVif} forme={1} />
-    <Titre lignes={["CHAQUE KILO", "COMPTE."]} />
-    <Dessin mode="aplat" viewBox={VB} style={plein} debut={6} decalage={1} trace={10} formes={deplace(poissonnerie, "translate(40 640)")}>
-      <Ecrit x={295} y={1110} t="Thon" taille={34} couleur="#fff" debut={40} />
-      <Ecrit x={295} y={1152} t="18 000/kg" taille={28} couleur="#fff" debut={43} />
-      <Ecrit x={540} y={898} t="POISSONNERIE" taille={62} couleur={MARINE} debut={30} />
-    </Dessin>
+    <Titre lignes={["CHAQUE KILO", "COMPTE."]} surligne={0} marqueur="#17CBFE" />
+    <Camera origine="50% 55%">
+      <Dessin mode="aplat" viewBox={VB} style={plein} debut={6} decalage={1} trace={10} formes={deplace(poissonnerie, "translate(40 640)")}>
+        <Ecrit x={295} y={1110} t="Thon" taille={34} couleur="#fff" debut={40} />
+        <Ecrit x={295} y={1152} t="18 000/kg" taille={28} couleur="#fff" debut={43} />
+        <Ecrit x={540} y={898} t="POISSONNERIE" taille={62} couleur={MARINE} debut={30} />
+      </Dessin>
+    </Camera>
     <Bulle texte="Hier, j'ai vendu combien ?" debut={48} left={330} top={980} queue="droite" taille={44} />
+    <Son a={0} nom="whoosh" volume={0.6} />
+    <Son a={48} nom="pop" />
   </AbsoluteFill>
 );
 
+// 3. Solution : la vente met le stock à jour
 const SceneVente: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.cyan} blob={pastels.lavandeVive} />
-    <Titre lignes={["UNE VENTE.", "LE STOCK SUIT."]} />
-    <Dessin mode="aplat" viewBox={VB} style={plein} debut={4} decalage={1} trace={10} formes={personnage(215, 1590, "pointe", 1.15)} />
-    <Telephone trait debut={10} largeur={470} style={{ left: 520, top: 560 }}>
-      <EcranVente debut={22} />
-    </Telephone>
-    <StyloTrace d="M720,1170 C1010,1160 1010,1300 735,1305 C470,1310 470,1170 700,1167" debut={100} duree={26} />
+    <Titre lignes={["UNE VENTE.", "LE STOCK SUIT."]} surligne={1} />
+    <Camera a={1.04}>
+      <Perso x={215} y={1590} pose="pointe" />
+      <Telephone trait debut={10} largeur={470} style={{ left: 520, top: 560 }}>
+        <EcranVente debut={22} />
+      </Telephone>
+      <Etincelles x={755} y={1000} debut={84} />
+      <StyloTrace d="M720,1170 C1010,1160 1010,1300 735,1305 C470,1310 470,1170 700,1167" debut={100} duree={26} />
+    </Camera>
+    <Son a={0} nom="whoosh" volume={0.6} />
+    <Son a={36} nom="clic" volume={0.5} />
+    <Son a={46} nom="clic" volume={0.5} />
+    <Son a={56} nom="clic" volume={0.5} />
+    <Son a={82} nom="ding" volume={0.7} />
+    <Son a={100} nom="griffonnage" volume={0.45} />
   </AbsoluteFill>
 );
+
+// 4. Solution : la livraison
+const SceneLivraison: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const arrivee = spring({ frame: frame - 6, fps, config: { damping: 18, stiffness: 60 } });
+  const x = interpolate(arrivee, [0, 1], [-900, 0]);
+  const cahot = Math.sin(frame / 2.2) * 3 * (1 - arrivee * 0.7);
+  return (
+    <AbsoluteFill>
+      <Fond couleur={pastels.menthe} blob={pastels.cyanVif} forme={1} top={700} />
+      <Titre lignes={["LIVRÉ ?", "C'EST NOTÉ."]} surligne={1} />
+      <Camera a={1.04}>
+        <div style={{ ...plein, transform: `translate(${x}px, ${cahot}px)` }}>
+          <Dessin mode="aplat" viewBox={VB} style={plein} debut={4} decalage={1} trace={8} formes={deplace(moto, "translate(-100 760)")}>
+            <Ecrit x={150} y={1390} t="SOLID" taille={42} couleur={MARINE} debut={30} />
+          </Dessin>
+        </div>
+        <Vitesse x={40 + x * 0.2} y={1400} debut={6} fin={40} />
+        <Telephone trait debut={34} largeur={380} style={{ left: 660, top: 520 }}>
+          <EcranLivraison debut={44} />
+        </Telephone>
+        <Etincelles x={850} y={1170} debut={104} />
+      </Camera>
+      <Son a={0} nom="whoosh" volume={0.7} />
+      <Son a={70} nom="clic" volume={0.5} />
+      <Son a={95} nom="clic" volume={0.5} />
+      <Son a={102} nom="ding" volume={0.7} />
+    </AbsoluteFill>
+  );
+};
 
 const Vignette: React.FC<{ formes: Forme[]; top: number; nom: string; badge: string; debut: number }> = ({ formes, top, nom, badge, debut }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - debut, fps, config: { damping: 16 } });
   return (
-    <div style={{ position: "absolute", left: 70, top, width: 940, height: 330, transform: `translateX(${interpolate(s, [0, 1], [1100, 0])}px)` }}>
+    <div style={{ position: "absolute", left: 70, top, width: 940, height: 330, transform: `translateX(${interpolate(s, [0, 1], [1100, 0])}px) rotate(${(1 - s) * 4}deg)` }}>
       <div style={{ position: "absolute", inset: 0, border: `4px solid ${MARINE}`, borderRadius: 30, overflow: "hidden", background: "white" }}>
         <Dessin mode="aplat" formes={formes} debut={debut + 4} trace={9} decalage={1} viewBox="60 330 880 420" preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%" }} />
       </div>
@@ -81,90 +146,125 @@ const Vignette: React.FC<{ formes: Forme[]; top: number; nom: string; badge: str
   );
 };
 
+// 5. Tous les commerces
 const SceneMetiers: React.FC = () => (
   <AbsoluteFill>
     <Fond couleur={pastels.lavande} />
-    <Titre lignes={["SOLID S'ADAPTE", "À TON COMMERCE."]} taille={96} />
+    <Titre lignes={["SOLID S'ADAPTE", "À TON COMMERCE."]} taille={96} surligne={1} />
     <Vignette formes={epicerie} top={540} nom="Épicerie" badge="Vente enregistrée ✓" debut={6} />
     <Vignette formes={poissonnerie} top={920} nom="Poissonnerie" badge="Stock à jour ✓" debut={22} />
     <Vignette formes={quincaillerie} top={1300} nom="Quincaillerie" badge="Commande notée ✓" debut={38} />
+    <Son a={0} nom="whoosh" volume={0.6} />
+    <Son a={6} nom="whoosh" volume={0.35} />
+    <Son a={22} nom="whoosh" volume={0.35} />
+    <Son a={38} nom="whoosh" volume={0.35} />
+    <Son a={42} nom="pop" volume={0.6} />
+    <Son a={58} nom="pop" volume={0.6} />
+    <Son a={74} nom="pop" volume={0.6} />
   </AbsoluteFill>
 );
 
+// 6. Le patron voit tout
 const SceneChiffres: React.FC = () => (
   <AbsoluteFill>
-    <Fond couleur={pastels.menthe} blob={pastels.cyanVif} forme={1} />
-    <Titre lignes={["TES CHIFFRES,", "PARTOUT."]} />
-    <Dessin mode="aplat" viewBox={VB} style={plein} debut={4} decalage={1} trace={10} formes={personnage(250, 1590, "salue", 1.15)} />
-    <Telephone trait debut={12} largeur={440} style={{ left: 560, top: 600 }}>
-      <EcranTableau debut={24} />
-    </Telephone>
+    <Fond couleur={pastels.cyan} blob={pastels.lavandeVive} />
+    <Titre lignes={["TES CHIFFRES,", "PARTOUT."]} surligne={1} />
+    <Camera a={1.05}>
+      <Perso x={250} y={1590} pose="salue" />
+      <Telephone trait debut={12} largeur={440} style={{ left: 560, top: 600 }}>
+        <EcranTableau debut={24} />
+      </Telephone>
+    </Camera>
     <Bulle texte="Trop facile !" debut={60} left={70} top={560} taille={52} />
+    <Son a={0} nom="whoosh" volume={0.6} />
+    <Son a={60} nom="pop" />
   </AbsoluteFill>
 );
 
+// 7. Fin : logo animé, slogan, appel à l'action, Google Play
 const SceneFin: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: frame - 6, fps, config: { damping: 13 } });
-  const t = spring({ frame: frame - 30, fps, config: { damping: 200 } });
-  const cta = spring({ frame: frame - 55, fps, config: { damping: 14 } });
+  const mots = slogan.split(" ");
+  const cta = spring({ frame: frame - 52, fps, config: { damping: 14 } });
   return (
     <AbsoluteFill>
       <Fond couleur={pastels.lavande} />
       <Craie
         debut={0}
         traces={[
-          "M-20,330 C160,250 260,420 420,320 C560,230 520,150 440,190",
-          "M760,240 q60,-50 120,0 q60,50 120,0",
-          "M60,1580 C200,1500 330,1650 470,1560 C600,1480 700,1640 860,1560",
-          "M880,1420 l40,-60 M920,1440 l60,-30 M930,1490 l70,0",
-          "M120,1250 c-40,-60 40,-110 80,-60 c30,40 -20,90 -60,60",
+          "M-20,300 C160,220 260,390 420,290 C560,200 520,120 440,160",
+          "M760,220 q60,-50 120,0 q60,50 120,0",
+          "M60,1650 C200,1570 330,1720 470,1630 C600,1550 700,1710 860,1630",
+          "M120,1230 c-40,-60 40,-110 80,-60 c30,40 -20,90 -60,60",
         ]}
       />
-      <Img src={staticFile(logos.complet)} style={{ position: "absolute", left: 360, top: 330, width: 360, transform: `scale(${s})` }} />
-      <div style={{ position: "absolute", top: 930, width: "100%", textAlign: "center", fontFamily, fontWeight: 800, fontSize: 76, color: MARINE, opacity: t, transform: `translateY(${(1 - t) * 40}px)` }}>
-        {slogan}
+      <LogoAnime debut={4} left={380} top={250} largeur={320} />
+      <div style={{ position: "absolute", top: 880, width: "100%", textAlign: "center", fontFamily, fontWeight: 800, fontSize: 74, color: MARINE }}>
+        {mots.map((m, i) => {
+          const s = spring({ frame: frame - 30 - i * 6, fps, config: { damping: 12 } });
+          return (
+            <span key={i} style={{ display: "inline-block", margin: "0 10px", transform: `translateY(${(1 - s) * 50}px) scale(${0.6 + s * 0.4})`, opacity: s }}>
+              {m}
+            </span>
+          );
+        })}
       </div>
       <div
         style={{
           position: "absolute",
-          top: 1090,
+          top: 1010,
           left: 110,
           right: 110,
           background: crayons.vert,
           borderRadius: 40,
-          padding: "34px 40px",
+          padding: "30px 40px",
           textAlign: "center",
           fontFamily,
           color: "white",
           transform: `scale(${cta})`,
         }}
       >
-        <div style={{ fontSize: 52, fontWeight: 800, lineHeight: 1.1 }}>On cherche nos premières boutiques pilotes</div>
-        <div style={{ fontSize: 40, marginTop: 14 }}>Écris-nous en message privé</div>
+        <div style={{ fontSize: 50, fontWeight: 800, lineHeight: 1.1 }}>On cherche nos premières boutiques pilotes</div>
+        <div style={{ fontSize: 38, marginTop: 12 }}>Écris-nous en message privé</div>
       </div>
-      <Manuscrit texte={"Avançons\nensemble"} left={640} top={1400} debut={75} taille={80} />
+      <BadgeStore debut={70} top={1300} />
+      <Manuscrit texte={"Avançons\nensemble"} left={660} top={1470} debut={88} taille={78} />
+      <Son a={0} nom="whoosh" volume={0.6} />
+      <Son a={14} nom="ding" volume={0.6} />
+      <Son a={52} nom="pop" />
+      <Son a={70} nom="pop" />
     </AbsoluteFill>
   );
 };
 
-export const dureesTrait = [115, 110, 165, 160, 130, 150];
+export const dureesTrait = [110, 105, 165, 150, 150, 130, 170];
 const TR = 14;
 export const dureeTrait = dureesTrait.reduce((a, b) => a + b, 0) - TR * (dureesTrait.length - 1);
 
+const Musique: React.FC = () => {
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <Audio
+      src={staticFile("musiques/solid-pop.wav")}
+      volume={(f) => interpolate(f, [0, 10, durationInFrames - 45, durationInFrames], [0, 0.5, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+    />
+  );
+};
+
 export const TraitBoutiques: React.FC = () => {
-  const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
+  const scenes = [<SceneCahier />, <ScenePoisson />, <SceneVente />, <SceneLivraison />, <SceneMetiers />, <SceneChiffres />, <SceneFin />];
   return (
     <AbsoluteFill style={{ backgroundColor: pastels.lavande }}>
       <PencilDefs />
+      <Musique />
       <TransitionSeries>
         {scenes.map((s, i) => (
           <React.Fragment key={i}>
             <TransitionSeries.Sequence durationInFrames={dureesTrait[i]}>{s}</TransitionSeries.Sequence>
             {i < scenes.length - 1 ? (
               <TransitionSeries.Transition
-                presentation={i === scenes.length - 2 ? fade() : slide({ direction: "from-right" })}
+                presentation={i === scenes.length - 2 ? fade() : slide({ direction: i % 2 ? "from-bottom" : "from-right" })}
                 timing={i === scenes.length - 2 ? linearTiming({ durationInFrames: TR }) : springTiming({ config: { damping: 200 }, durationInFrames: TR })}
               />
             ) : null}

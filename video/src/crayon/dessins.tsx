@@ -108,3 +108,22 @@ export const patron: Forme[] = [
   { d: "M630,770 q-15,-30 0,-60", w: 3 },
   { d: "M670,770 q-15,-30 0,-60", w: 3 },
 ];
+
+// Livreur à moto (repère 1000 x 1000, sol à y = 870)
+export const moto: Forme[] = [
+  { d: R(150, 540, 200, 150), fill: "ocre" }, // caisse de livraison
+  { d: C(260, 800, 70), fill: "blanc", w: 6 },
+  { d: C(260, 800, 22) },
+  { d: C(680, 800, 70), fill: "blanc", w: 6 },
+  { d: C(680, 800, 22) },
+  { d: "M260,800 L390,700 L590,700 L680,800", w: 7 },
+  { d: "M360,700 Q470,610 600,690 L590,720 L380,720 Z", fill: "bleuCiel" }, // carénage
+  { d: R(370, 660, 170, 34), fill: "marine" }, // selle
+  { d: "M590,700 L630,610 L680,598", w: 6 },
+  { d: C(665, 640, 16), fill: "jaune" },
+  { d: "M425,668 L455,520 L525,520 L535,668 Z", fill: "vert" }, // buste
+  { d: "M500,555 L640,612", w: 6 }, // bras
+  { d: "M470,668 L570,720 L560,790", w: 6 }, // jambe
+  { d: C(490, 470, 42), fill: "blanc" }, // tête
+  { d: "M446,476 Q490,392 536,476 Z", fill: "rouge" }, // casque
+];

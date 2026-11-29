@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="395 240 520 690">
+  <!-- Symbole SOLID redessiné en vectoriel d'après logo-original.png -->
+  <g stroke-linejoin="round" stroke-width="16">
+    <g id="haut">
+      <path d="M422,438 L652,272 L784,350 L580,487 L572,574 L422,472 Z" fill="#74D353" stroke="#74D353"/>
+      <path d="M422,474 L572,574 L572,708 L560,713 L432,633 L422,608 Z" fill="#3BB352" stroke="#3BB352"/>
+    </g>
+    <g transform="rotate(180 648 588)">
+      <path d="M422,438 L652,272 L784,350 L580,487 L572,574 L422,472 Z" fill="#15334D" stroke="#15334D"/>
+      <path d="M422,474 L572,574 L572,708 L560,713 L432,633 L422,608 Z" fill="#17CBFE" stroke="#17CBFE"/>
+    </g>
+  </g>
+</svg>

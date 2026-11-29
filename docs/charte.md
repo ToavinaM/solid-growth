@@ -5,12 +5,14 @@ Source : `assets/logos/logo-original.jpg` et `assets/visuels/affiche-solid-erp-5
 ## Logo
 | Fichier | Usage |
 |---|---|
+| `assets/logos/icone.svg` | Symbole redessiné en vectoriel (source de référence) |
 | `assets/logos/logo.png` | Logo complet, fond transparent, sur fond clair |
+| `assets/logos/solid-texte.png` / `solid-texte-blanc.png` | Nom « SOLID » seul |
 | `assets/logos/logo-fond-sombre.png` | Variante avec le bleu marine en blanc, pour fond sombre |
 | `assets/logos/icone.png` / `icone-fond-sombre.png` | Symbole seul (avatar, favicon, filigrane) |
 | `assets/logos/logo-original.jpg` | Image d'origine (fond dégradé) |
 
-Les PNG transparents sont découpés automatiquement depuis le JPG : bords imparfaits possibles. À remplacer par un export SVG/PNG propre dès qu'il existe.
+Le symbole est redessiné en vectoriel d'après `logo-original.png` ; les PNG sont exportés depuis ce SVG. Le nom « SOLID » est extrait de l'image d'origine (à remplacer par la police du logo si elle est connue).
 Ne pas poser le logo couleur sur un fond vert ou bleu ciel : il s'y fond.
 
 ## Couleurs

@@ -41,13 +41,15 @@ export const Fond: React.FC<{ couleur: string; blob?: string; forme?: 0 | 1; top
 };
 
 // Gros titre marine, ligne par ligne
-export const Titre: React.FC<{ lignes: string[]; debut?: number; taille?: number; top?: number; couleur?: string }> = ({
-  lignes,
-  debut = 4,
-  taille = 118,
-  top = 230,
-  couleur = MARINE,
-}) => {
+export const Titre: React.FC<{
+  lignes: string[];
+  debut?: number;
+  taille?: number;
+  top?: number;
+  couleur?: string;
+  surligne?: number; // index de la ligne à surligner au marqueur
+  marqueur?: string;
+}> = ({ lignes, debut = 4, taille = 118, top = 230, couleur = MARINE, surligne, marqueur = "#74D353" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -55,9 +57,26 @@ export const Titre: React.FC<{ lignes: string[]; debut?: number; taille?: number
       {lignes.map((l, i) => {
         const s = spring({ frame: frame - debut - i * 7, fps, config: { damping: 200 } });
         return (
-          <div key={i} style={{ overflow: "hidden" }}>
+          <div key={i} style={{ overflow: "hidden", position: "relative" }}>
+            {surligne === i ? (
+              <div
+                style={{
+                  position: "absolute",
+                  left: -10,
+                  bottom: taille * 0.08,
+                  height: taille * 0.38,
+                  width: `${interpolate(frame, [debut + 18, debut + 30], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}%`,
+                  maxWidth: lignes[i].length * taille * 0.66,
+                  background: marqueur,
+                  opacity: 0.75,
+                  borderRadius: 8,
+                  transform: "rotate(-1deg)",
+                }}
+              />
+            ) : null}
             <div
               style={{
+                position: "relative",
                 fontSize: taille,
                 lineHeight: 1.02,
                 color: couleur,
