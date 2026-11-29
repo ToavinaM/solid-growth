@@ -5,9 +5,11 @@ description: Produire rapidement une vidéo courte marketing pour Solid (script,
 
 # Vidéo rapide Solid
 
-Entrées à demander si absentes : **sujet**, **secteur** (restauration, commerce, services, _commun), **canal** (tiktok, instagram, linkedin, youtube), **durée** (15, 30 ou 60 s).
+Entrées à demander si absentes : **sujet**, **segment** (commerce, distribution, services, multisites, _commun), **canal** (tiktok, instagram, linkedin, youtube), **durée** (15, 30 ou 60 s).
 
-Travailler dans `contenus/<secteur>/<canal>/<AAAA-MM-JJ>-<slug>/`.
+Travailler dans `contenus/<segment>/<canal>/<AAAA-MM-JJ>-<slug>/`.
+
+Avant d'écrire, lire `docs/solid-reference.md` pour les modules et le contexte malgache (connexion instable, smartphones, Excel et cahiers). Ne jamais promettre une fonctionnalité que ce document marque comme « à étudier » ou « à spécifier ».
 
 ## Étapes
 1. **script.md** : accroche en 3 s, problème, solution Solid, appel à l'action. En français, phrases courtes, ton direct.
